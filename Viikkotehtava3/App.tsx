@@ -6,7 +6,12 @@ import SecondScreen from './screens/SecondScreen';
 import { PaperProvider } from 'react-native-paper';
 import MyAppbar from './components/MyAppbar';
 
-const Stack = createNativeStackNavigator();
+export type RootStackParamList = {
+  Home: undefined;
+  SecondScreen: undefined;
+};
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
   return (
