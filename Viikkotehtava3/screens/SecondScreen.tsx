@@ -16,8 +16,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#fff',
     },
     text: {
-        fontSize: 24,
-        fontWeight: 'bold',
+        fontSize: 20,
     },
 });
 
