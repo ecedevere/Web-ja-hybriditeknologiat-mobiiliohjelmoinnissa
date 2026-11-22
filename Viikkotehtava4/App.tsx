@@ -1,14 +1,29 @@
 import { StatusBar } from 'expo-status-bar'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Button, FlatList, StyleSheet, Text, TextInput, View } from 'react-native'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 import { Task } from './types/Task'
 import Row from './components/Row'
+import AsyncStorage from '@react-native-async-storage/async-storage'
+
+// paikan nimi, jossa lista säilytetään puhelimessa
+const STORAGE_KEY = 'tasks'
 
 export default function App() {
   const [input, setInput] = useState<string>("")
   const [tasks, setTasks] = useState<Task[]>([])
 
+  // päivittää listan näyttöllä
+  const saveTasks = async (newTasks: Task[]) => {
+    setTasks(newTasks)
+    try {
+      // tallenta listan muistiin
+      // AsyncStroage osaa säilyttää vain string, joten muokataan taulukko->string:ksi
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(newTasks))
+    } catch (error) {
+      console.error(error)
+    }
+  }
 
   const addTask = () => {
     if (!input.trim()) return
@@ -25,10 +40,10 @@ export default function App() {
   }
 
   const toggleTodo = (id: string) => {
-  setTasks(tasks.map((task) =>
-    task.id === id ? { ...task, completed: !task.completed } : task
-  ))
-}
+    setTasks(tasks.map((task) =>
+      task.id === id ? { ...task, completed: !task.completed } : task
+    ))
+  }
 
   return (
     <SafeAreaProvider>
@@ -51,7 +66,7 @@ export default function App() {
         <FlatList<Task>
           data={tasks}
           keyExtractor={(item) => item.id}
-          renderItem={({ item }) => 
+          renderItem={({ item }) =>
             <Row
               item={item}
               toggleTodo={toggleTodo}
