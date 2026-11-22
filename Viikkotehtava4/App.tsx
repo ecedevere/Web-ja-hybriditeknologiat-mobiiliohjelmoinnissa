@@ -27,18 +27,22 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>
-      <View>
-        <Text style={styles.title}>Todo list</Text>
-        <TextInput 
-        style={styles.input}
-        value={input}
-        onChangeText={setInput}
-        placeholder='Enter task'
-        onSubmitEditing={addTask}
-        />
-        
-      </View>
-      <StatusBar style="auto" />
+        <View>
+          <Text style={styles.title}>Todo list</Text>
+          <TextInput
+            style={styles.input}
+            value={input}
+            onChangeText={setInput}
+            placeholder='Enter task'
+            onSubmitEditing={addTask}
+          />
+          <Button
+            title="Save"
+            onPress={addTask}
+          />
+
+        </View>
+        <StatusBar style="auto" />
       </SafeAreaView>
     </SafeAreaProvider >
   );
@@ -57,5 +61,6 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 16,
+    color: '#00000072'
   }
 });
