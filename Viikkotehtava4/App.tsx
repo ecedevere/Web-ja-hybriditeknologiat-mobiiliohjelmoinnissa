@@ -26,20 +26,20 @@ export default function App() {
   }
 
   useEffect(() => {
-  const loadTasks = async () => {
-    try {
-      // otetaan string data puhelimesta
-      const json = await AsyncStorage.getItem(STORAGE_KEY)
-      if (json !== null) {
-        // muokataan string->taulukko
-        setTasks(JSON.parse(json))
+    const loadTasks = async () => {
+      try {
+        // otetaan string data puhelimesta
+        const json = await AsyncStorage.getItem(STORAGE_KEY)
+        if (json !== null) {
+          // muokataan string->taulukko
+          setTasks(JSON.parse(json))
+        }
+      } catch (error) {
+        console.error(error)
       }
-    } catch (error) {
-      console.error(error)
     }
-  }
-  loadTasks()
-}, [])
+    loadTasks()
+  }, [])
 
   const addTask = () => {
     if (!input.trim()) return
@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 16,
-    color: '#00000072'
+    color: '#000'
   },
   inputRow: {
     flexDirection: 'row',
