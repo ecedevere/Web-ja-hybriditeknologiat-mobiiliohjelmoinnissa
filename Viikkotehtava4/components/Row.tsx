@@ -16,16 +16,11 @@ export default function Row({ item }: TodoRowProprs) {
 const styles = StyleSheet.create({
     todoRow: {
         flexDirection: 'row',
-        backgroundColor: '#f5f5f5',
-        padding: 4,
-        margin: 4,
-        borderColor: '#c1c0c0',
-        borderWidth: 8,
-        borderRadius: 8,
-        marginBottom: 8,
-        alignItems: 'center'
+        paddingVertical: 8,
+        paddingHorizontal: 22,
     },
     todoText: {
+        fontSize: 16,
         flex: 1,
         color: '#000'
     },
