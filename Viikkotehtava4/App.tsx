@@ -25,6 +25,22 @@ export default function App() {
     }
   }
 
+  useEffect(() => {
+  const loadTasks = async () => {
+    try {
+      // otetaan string data puhelimesta
+      const json = await AsyncStorage.getItem(STORAGE_KEY)
+      if (json !== null) {
+        // muokataan string->taulukko
+        setTasks(JSON.parse(json))
+      }
+    } catch (error) {
+      console.error(error)
+    }
+  }
+  loadTasks()
+}, [])
+
   const addTask = () => {
     if (!input.trim()) return
 
