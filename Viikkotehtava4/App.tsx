@@ -27,8 +27,8 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>
-        <View>
-          <Text style={styles.title}>Todo list</Text>
+        <Text style={styles.title}>Todo list</Text>
+        <View style={styles.inputRow}>
           <TextInput
             style={styles.input}
             value={input}
@@ -40,8 +40,18 @@ export default function App() {
             title="Save"
             onPress={addTask}
           />
-
         </View>
+
+        <FlatList<Task>
+          data={tasks}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => (
+            <Row
+              item={item}
+            />
+          )}
+        />
+
         <StatusBar style="auto" />
       </SafeAreaView>
     </SafeAreaProvider >
@@ -62,5 +72,12 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     color: '#00000072'
-  }
+  },
+  inputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    marginBottom: 12,
+  },
+
 });
