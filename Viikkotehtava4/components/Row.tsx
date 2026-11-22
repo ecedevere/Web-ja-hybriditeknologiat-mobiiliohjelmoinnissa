@@ -1,12 +1,12 @@
 import { StyleSheet, Text, TouchableOpacity } from 'react-native'
 import { Task } from '../types/Task'
 
-interface TodoRowProprs {
+interface TodoRowProps {
     item: Task
     toggleTodo: (id: string) => void
 }
 
-export default function Row({ item, toggleTodo }: TodoRowProprs) {
+export default function Row({ item, toggleTodo }: TodoRowProps) {
     return (
         <TouchableOpacity
             style={styles.todoRow}
