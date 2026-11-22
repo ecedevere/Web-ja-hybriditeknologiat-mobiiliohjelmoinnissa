@@ -3,12 +3,14 @@ import { Task } from '../types/Task'
 
 interface TodoRowProprs {
     item: Task
-    toogleTodo: (id: string) => Promise<void>
+    toggleTodo: (id: string) => void
 }
 
-export default function Row({ item }: TodoRowProprs) {
+export default function Row({ item, toggleTodo }: TodoRowProprs) {
     return (
-        <TouchableOpacity style={styles.todoRow}>
+        <TouchableOpacity
+            style={styles.todoRow}
+            onPress={() => toggleTodo(item.id)}>
             <Text style={[styles.todoText, item.completed && styles.completedText]}>
                 {item.text}
             </Text>
