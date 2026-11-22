@@ -11,7 +11,7 @@ export default function App() {
 
 
   const addTask = () => {
-    if(!input.trim()) return
+    if (!input.trim()) return
 
     const task: Task = {
       // ottaa aika nyt ms:na ja muuttaa sen string:ksi -> saadan unikki numero
@@ -25,10 +25,22 @@ export default function App() {
   }
 
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.container}>
+      <View>
+        <Text style={styles.title}>Todo list</Text>
+        <TextInput 
+        style={styles.input}
+        value={input}
+        onChangeText={setInput}
+        placeholder='Enter task'
+        onSubmitEditing={addTask}
+        />
+        
+      </View>
       <StatusBar style="auto" />
-    </View>
+      </SafeAreaView>
+    </SafeAreaProvider >
   );
 }
 
@@ -36,7 +48,14 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
   },
+  title: {
+    fontSize: 36,
+    textAlign: 'center',
+    padding: 10
+  },
+  input: {
+    flex: 1,
+    fontSize: 16,
+  }
 });
