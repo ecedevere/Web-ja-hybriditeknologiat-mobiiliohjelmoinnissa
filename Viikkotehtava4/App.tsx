@@ -24,6 +24,12 @@ export default function App() {
     setInput('')
   }
 
+  const toggleTodo = (id: string) => {
+  setTasks(tasks.map((task) =>
+    task.id === id ? { ...task, completed: !task.completed } : task
+  ))
+}
+
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>
@@ -45,11 +51,12 @@ export default function App() {
         <FlatList<Task>
           data={tasks}
           keyExtractor={(item) => item.id}
-          renderItem={({ item }) => (
+          renderItem={({ item }) => 
             <Row
               item={item}
+              toggleTodo={toggleTodo}
             />
-          )}
+          }
         />
 
         <StatusBar style="auto" />
