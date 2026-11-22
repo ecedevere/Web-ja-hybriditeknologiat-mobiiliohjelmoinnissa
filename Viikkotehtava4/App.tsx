@@ -50,13 +50,13 @@ export default function App() {
       text: input.trim(),
       completed: false,
     }
-    setTasks([...tasks, task])
+    saveTasks([...tasks, task])
     // puhidstetaan syöttökenttä
     setInput('')
   }
 
   const toggleTodo = (id: string) => {
-    setTasks(tasks.map((task) =>
+    saveTasks(tasks.map((task) =>
       task.id === id ? { ...task, completed: !task.completed } : task
     ))
   }
