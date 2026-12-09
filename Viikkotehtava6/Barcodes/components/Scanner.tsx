@@ -45,7 +45,16 @@ export default function Scanner() {
                 // if scanned is true, use undefined and it stops scanning, else: call function
                 onBarcodeScanned={scanned ? undefined : handleBarcodeScanned}
             />
+            {/* when qr-code is scanned, this is shown: */}
+            {/* if scanned = true, show this: */}
+            {scanned && (
+                <View style={styles.resultBox}>
+                    <Text style={styles.resultText}>Barcode: {barcode}</Text>
+                    <Button title="Scan again" onPress={() => setScanned(false)} />
+                </View>
+            )}
         </View>
+
     )
 }
 
@@ -57,5 +66,19 @@ const styles = StyleSheet.create({
     message: {
         textAlign: 'center',
         paddingBottom: 10,
+    },
+    resultBox: {
+        position: 'absolute',
+        bottom: 40,
+        alignSelf: 'center',
+        backgroundColor: 'rgba(0,0,0,0.7)',
+        padding: 16,
+        borderRadius: 8,
+    },
+    resultText: {
+        color: 'white',
+        fontSize: 18,
+        marginBottom: 8,
+        textAlign: 'center',
     },
 });
