@@ -1,5 +1,5 @@
-// kirjasto asennettu npx expo install expo-camera
-// kirjasto asennettu npx expo install react-native-safe-area-context
+// installed library: npx expo install expo-camera
+// installed library: npx expo install react-native-safe-area-context
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
 
