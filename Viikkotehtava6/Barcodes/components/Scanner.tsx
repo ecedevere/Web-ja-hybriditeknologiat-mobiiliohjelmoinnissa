@@ -31,6 +31,22 @@ export default function Scanner() {
         setScanned(true)
         setBarcode(result.data)
     }
+
+    return (
+        <View style={styles.container}>
+            {/* ready component, it opens camera and shows picture on display */}
+            <CameraView
+                // this is ready style that uses all parent's space from side to side and from top to bottom
+                style={StyleSheet.absoluteFill}
+                // using back camera (if we need front camera 'front')
+                facing='back'
+                // double {} because we have js code inside tag and inside it is object
+                barcodeScannerSettings={{ barcodeTypes: ['ean13', 'ean8'] }}
+                // if scanned is true, use undefined and it stops scanning, else: call function
+                onBarcodeScanned={scanned ? undefined : handleBarcodeScanned}
+            />
+        </View>
+    )
 }
 
 const styles = StyleSheet.create({
