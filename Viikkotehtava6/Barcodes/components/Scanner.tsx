@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, StyleSheet, Text, View } from 'react-native'
+import { Button, Pressable, StyleSheet, Text, View } from 'react-native'
 import { CameraView, useCameraPermissions } from 'expo-camera'
 
 export default function Scanner() {
@@ -50,7 +50,13 @@ export default function Scanner() {
             {scanned && (
                 <View style={styles.resultBox}>
                     <Text style={styles.resultText}>Barcode: {barcode}</Text>
-                    <Button title="Scan again" onPress={() => setScanned(false)} />
+                    <Pressable
+                        style={styles.button}
+                        onPress={() => setScanned(false)} >
+                        <Text style={styles.buttonText}>
+                            {'Scan again'.toUpperCase()}
+                        </Text>
+                    </Pressable>
                 </View>
             )}
         </View>
@@ -81,4 +87,18 @@ const styles = StyleSheet.create({
         marginBottom: 8,
         textAlign: 'center',
     },
+    button: {
+        backgroundColor: '#2196F3',
+        paddingVertical: 8,
+        paddingHorizontal: 16,
+        borderRadius: 4,
+        alignSelf: 'center',
+    },
+    buttonText: {
+        color: 'white',
+        fontWeight: 'bold',
+        fontSize: 14,
+   
+        textAlign: 'center',
+    }
 });
