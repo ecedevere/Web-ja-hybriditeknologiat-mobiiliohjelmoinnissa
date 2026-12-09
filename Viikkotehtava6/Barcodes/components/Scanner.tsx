@@ -5,9 +5,9 @@ import { CameraView, useCameraPermissions } from 'expo-camera'
 export default function Scanner() {
     // call ready function from Expo to get permission for using camera from user
     const [permission, requestPermission] = useCameraPermissions()
-    // when scanned = true, it means that qr-code is found and camera is not scanning continuously
+    // when scanned = true, it means that barcode is found and camera is not scanning continuously
     const [scanned, setScanned] = useState<boolean>(false)
-    // scanned qr-code storage
+    // scanned barcode storage
     const [barcode, setBarcode] = useState<string>('')
 
     // Camera permissions are still loading
@@ -24,7 +24,7 @@ export default function Scanner() {
             </View>
         );
     }
-    // function that is called when camera has found the qr-code
+    // function that is called when camera has found the barcode
     // camera gives this object to function: (result: { data: string })
     // we are interested in data
     const handleBarcodeScanned = (result: { data: string }): void => {
@@ -45,7 +45,7 @@ export default function Scanner() {
                 // if scanned is true, use undefined and it stops scanning, else: call function
                 onBarcodeScanned={scanned ? undefined : handleBarcodeScanned}
             />
-            {/* when qr-code is scanned, this is shown: */}
+            {/* when barcode is scanned, this is shown: */}
             {/* if scanned = true, show this: */}
             {scanned && (
                 <View style={styles.resultBox}>
@@ -98,7 +98,6 @@ const styles = StyleSheet.create({
         color: 'white',
         fontWeight: 'bold',
         fontSize: 14,
-   
         textAlign: 'center',
     }
 });
