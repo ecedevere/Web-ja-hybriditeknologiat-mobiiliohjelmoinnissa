@@ -2,8 +2,8 @@ import { View, Text, StyleSheet, Platform} from 'react-native';
 import Constants from 'expo-constants';
 
 type Props = {
-    title: string;
-    subtitle: string;
+    title: string
+    subtitle: string
 };
 
 export default function Header({ title, subtitle }: Props) {
