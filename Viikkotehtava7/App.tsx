@@ -21,6 +21,7 @@ export default function App() {
           value={userPassword}
           visible={passwordVisibile}
           setValue={setUserPassword}
+          useToggle={()=>setPasswordVisible(!passwordVisibile)}
         />
         <Text style={styles.textLength}>
           Length: {userPassword.length}
