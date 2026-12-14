@@ -12,7 +12,7 @@ export default function Header({ title, subtitle }: Props) {
             <Text
                 style={styles.headerTitle}
             >
-                {title}
+                • {title} •
             </Text>
             <Text 
                 style={styles.subtitle}
