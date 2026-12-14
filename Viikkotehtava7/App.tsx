@@ -1,23 +1,42 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
 import Header from './components/Header';
+import PasswordInput from './components/PasswordInput';
+import { useState } from 'react';
 
 export default function App() {
+
+  const [userPassword, setUserPassword] = useState<string>('')
+  const [passwordVisibile, setPasswordVisible] = useState<boolean>(false)
+
   return (
     <View style={styles.container}>
+      <StatusBar style="auto" />
       <Header
         title="Password checker"
         subtitle='Has your password leaked?'
       />
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <View>
+        <PasswordInput
+          value={userPassword}
+          visible={passwordVisibile}
+          setValue={setUserPassword}
+        />
+        <Text style={styles.textLength}>
+          Length: {userPassword.length}
+        </Text>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     backgroundColor: '#fff',
+  },
+  textLength: {
+    textAlign: 'center',
+    color: '#242124',
+    fontSize: 18,
   },
 });
