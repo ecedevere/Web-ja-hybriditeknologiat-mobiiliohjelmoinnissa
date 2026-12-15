@@ -2,7 +2,7 @@ import { StatusBar } from 'expo-status-bar'
 import { StyleSheet, Text, View } from 'react-native'
 import Header from './components/Header';
 import PasswordInput from './components/PasswordInput'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import PasswordRecMes from './components/PasswordRecMes'
 import { getStrength } from './utils/passwordStrength'
 
@@ -12,6 +12,25 @@ export default function App() {
   const [passwordVisibile, setPasswordVisible] = useState<boolean>(false)
 
   const strength = getStrength(userPassword)
+
+  useEffect(() => {
+    // 5 characters from hashed password is sent to the server
+    const url = 'https://api.pwnedpasswords.com/range/' + prefix
+
+    async function fetchHashes(): Promise <void> {
+      try {
+        const res = await fetch(url)
+        if(!res.ok) {
+          console.error(`Network response was not ok: ${res.status} ${res.statusText}`)
+          return
+        }
+        const text = await res.text()
+      } catch (err) {
+      console.error(err)
+    }
+  }
+
+  }, [userPassword])
 
   return (
     <View style={styles.container}>
