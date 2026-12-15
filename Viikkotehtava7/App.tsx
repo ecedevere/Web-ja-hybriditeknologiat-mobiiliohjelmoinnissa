@@ -8,24 +8,20 @@ import { getStrength } from './utils/passwordStrength'
 import { hashPassword } from './utils/hashPassword'
 import { checkPassword } from './utils/checkPassword'
 import { fetchHashes } from './utils/fetchHashes'
+import { whenPressed } from './utils/buttonFunction'
 
 export default function App() {
 
   const [userPassword, setUserPassword] = useState<string>('')
   const [passwordVisibile, setPasswordVisible] = useState<boolean>(false)
+  const [amountLeaked, setAmountLeaked] = useState<string | null>(null)
 
   const strength = getStrength(userPassword)
 
-  async function whenPressed(): Promise<void> {
-    const hashedPassword = await hashPassword(userPassword)
-    const result = await fetchHashes(userPassword)
+  async function buttonPressed(): Promise<void> {
+    const result = await whenPressed(userPassword)
 
-    if (result !== null) {
-      const amountLeaked = checkPassword(result.infoFromServer, hashedPassword.endOfHashedPassword)
-
-      console.log(amountLeaked)
-    }
-
+    setAmountLeaked(result ? result.amountLeaked : null)
   }
 
   return (
@@ -48,12 +44,13 @@ export default function App() {
         </Text>
         <Pressable
           style={styles.checkButton}
-          onPress={whenPressed}
+          onPress={buttonPressed}
         >
           <Text style={styles.buttonText}>
             Check for leaks 🔍
           </Text>
         </Pressable>
+        <Text>This password was leaked: {amountLeaked}</Text>
       </View>
     </View>
   );
