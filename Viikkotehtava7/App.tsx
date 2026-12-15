@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar'
-import { StyleSheet, Text, View } from 'react-native'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Header from './components/Header';
 import PasswordInput from './components/PasswordInput'
 import { useEffect, useState } from 'react'
@@ -55,8 +55,16 @@ export default function App() {
         />
         {userPassword.length > 0 && <PasswordRecMes info={strength} />}
         <Text style={styles.textLength}>
-          Length: {userPassword.length}
+          📏 Length: {userPassword.length}
         </Text>
+        <Pressable
+          style={styles.checkButton}
+          onPress={()=>setUserPassword}
+        >
+          <Text style={styles.buttonText}>
+            Check for leaks 🔍
+          </Text>
+        </Pressable>
       </View>
     </View>
   );
@@ -70,5 +78,18 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     color: '#242124',
     fontSize: 18,
+  },
+  checkButton: {
+    marginTop: 20,
+    marginHorizontal: 10,
+    height: 56,
+    borderRadius: 16,
+    backgroundColor: '#E9AFC2',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  buttonText: {
+    color: '#242124',
+    fontSize: 16,
   },
 });
