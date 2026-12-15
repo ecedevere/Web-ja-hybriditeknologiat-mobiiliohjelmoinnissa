@@ -5,9 +5,6 @@ import PasswordInput from './components/PasswordInput'
 import { useState } from 'react'
 import PasswordRecMes from './components/PasswordRecMes'
 import { getStrength } from './utils/passwordStrength'
-import { hashPassword } from './utils/hashPassword'
-import { checkPassword } from './utils/checkPassword'
-import { fetchHashes } from './utils/fetchHashes'
 import { whenPressed } from './utils/buttonFunction'
 
 export default function App() {
@@ -22,6 +19,12 @@ export default function App() {
     const result = await whenPressed(userPassword)
 
     setAmountLeaked(result ? result.amountLeaked : null)
+  }
+
+  function clearFields(): void {
+    setUserPassword('')
+    setPasswordVisible(false)
+    setAmountLeaked(null)
   }
 
   return (
@@ -50,7 +53,17 @@ export default function App() {
             Check for leaks 🔍
           </Text>
         </Pressable>
-        <Text>This password was leaked: {amountLeaked}</Text>
+        <Pressable
+          style={styles.clearButton}
+          onPress={clearFields}
+        >
+          <Text style={styles.buttonText}>
+            Clear
+          </Text>
+        </Pressable>
+        {amountLeaked !== null && (
+          <Text>This password was leaked: {amountLeaked}</Text>
+        )}
       </View>
     </View>
   );
@@ -71,6 +84,15 @@ const styles = StyleSheet.create({
     height: 56,
     borderRadius: 16,
     backgroundColor: '#E9AFC2',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  clearButton: {
+    marginTop: 10,
+    marginHorizontal: 10,
+    height: 56,
+    borderRadius: 16,
+    backgroundColor: '#D9D9D9',
     alignItems: 'center',
     justifyContent: 'center',
   },
