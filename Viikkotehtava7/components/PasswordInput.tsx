@@ -5,7 +5,7 @@ type Props = {
     visible: boolean
     setValue: (text: string) => void
     onToggle: () => void
-};
+}
 
 export default function PasswordInput({ value, visible, setValue, onToggle }: Props) {
     return (
