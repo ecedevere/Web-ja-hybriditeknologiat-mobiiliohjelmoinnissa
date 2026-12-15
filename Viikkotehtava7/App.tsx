@@ -62,7 +62,19 @@ export default function App() {
           </Text>
         </Pressable>
         {amountLeaked !== null && (
-          <Text>This password was leaked: {amountLeaked}</Text>
+          amountLeaked !== '' ? (
+            <Text 
+              style={styles.infoText}
+                numberOfLines={1}
+                adjustsFontSizeToFit={true}   
+            >
+              🚨 This password was leaked: {amountLeaked} times 🚨
+            </Text>
+          ) : (
+            <Text style={styles.infoText}>
+              Not found in known breaches ✔️
+            </Text>
+          )
         )}
       </View>
     </View>
@@ -79,7 +91,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
   },
   checkButton: {
-    marginTop: 20,
+    marginTop: 5,
     marginHorizontal: 10,
     height: 56,
     borderRadius: 16,
@@ -88,11 +100,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   clearButton: {
-    marginTop: 10,
+    marginTop: 7,
     marginHorizontal: 10,
     height: 56,
     borderRadius: 16,
-    backgroundColor: '#D9D9D9',
+    backgroundColor: '#FFF8FA',
+    borderColor: '#E9AFC2',
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -100,4 +114,12 @@ const styles = StyleSheet.create({
     color: '#242124',
     fontSize: 16,
   },
+  infoText: {
+    marginTop: 7,
+    textAlign: 'center',
+    color: '#242124',
+    fontSize: 18,
+    marginHorizontal: 3,
+    flexShrink: 1,
+  }
 });
