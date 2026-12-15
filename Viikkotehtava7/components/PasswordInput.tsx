@@ -4,10 +4,10 @@ type Props = {
     value: string
     visible: boolean
     setValue: (text: string) => void
-    useToggle: () => void
+    onToggle: () => void
 };
 
-export default function PasswordInput({ value, visible, setValue, useToggle }: Props) {
+export default function PasswordInput({ value, visible, setValue, onToggle }: Props) {
     return (
         <View style={styles.container}>
             <TextInput
@@ -21,7 +21,7 @@ export default function PasswordInput({ value, visible, setValue, useToggle }: P
             />
             <Pressable
                 style={styles.toggle}
-                onPress={useToggle}
+                onPress={onToggle}
             >
                 <Text style={styles.toggleText}>
                     {visible ? 'Hide🫣' : 'Show👀'}

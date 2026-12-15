@@ -25,7 +25,7 @@ export default function App() {
           value={userPassword}
           visible={passwordVisibile}
           setValue={setUserPassword}
-          useToggle={()=>setPasswordVisible(!passwordVisibile)}
+          onToggle={()=>setPasswordVisible(!passwordVisibile)}
         />
         {userPassword.length > 0 && <PasswordRecMes info={strength} />}
         <Text style={styles.textLength}>
