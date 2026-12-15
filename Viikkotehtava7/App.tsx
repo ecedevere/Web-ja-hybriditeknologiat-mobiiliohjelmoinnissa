@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import PasswordRecMes from './components/PasswordRecMes'
 import { getStrength } from './utils/passwordStrength'
 import { hashPassword } from './utils/hashPassword';
+import { fetchHashes } from './utils/fetchHashes';
 
 export default function App() {
 
@@ -14,30 +15,8 @@ export default function App() {
 
   const strength = getStrength(userPassword)
 
-  useEffect(() => {
+  const result = fetchHashes(userPassword)
 
-    async function fetchHashes(): Promise<void> {
-
-      // call function to hash the password
-      const userPasswordHashed = await hashPassword(userPassword)
-
-      // 5 characters from hashed password is sent to the server
-      const url = 'https://api.pwnedpasswords.com/range/' + userPasswordHashed.prefix
-
-      try {
-        const res = await fetch(url)
-        if (!res.ok) {
-          console.error(`Network response was not ok: ${res.status} ${res.statusText}`)
-          return
-        }
-        const text = await res.text()
-      } catch (err) {
-        console.error(err)
-      }
-    }
-    fetchHashes()
-
-  }, [userPassword])
 
   return (
     <View style={styles.container}>
@@ -59,7 +38,7 @@ export default function App() {
         </Text>
         <Pressable
           style={styles.checkButton}
-          onPress={()=>setUserPassword}
+          onPress={()=>}
         >
           <Text style={styles.buttonText}>
             Check for leaks 🔍
