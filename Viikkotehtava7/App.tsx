@@ -5,6 +5,7 @@ import PasswordInput from './components/PasswordInput'
 import { useEffect, useState } from 'react'
 import PasswordRecMes from './components/PasswordRecMes'
 import { getStrength } from './utils/passwordStrength'
+import { hashPassword } from './utils/hashPassword';
 
 export default function App() {
 
@@ -14,21 +15,27 @@ export default function App() {
   const strength = getStrength(userPassword)
 
   useEffect(() => {
-    // 5 characters from hashed password is sent to the server
-    const url = 'https://api.pwnedpasswords.com/range/' + prefix
 
-    async function fetchHashes(): Promise <void> {
+    async function fetchHashes(): Promise<void> {
+
+      // call function to hash the password
+      const userPasswordHashed = await hashPassword(userPassword)
+
+      // 5 characters from hashed password is sent to the server
+      const url = 'https://api.pwnedpasswords.com/range/' + userPasswordHashed.prefix
+
       try {
         const res = await fetch(url)
-        if(!res.ok) {
+        if (!res.ok) {
           console.error(`Network response was not ok: ${res.status} ${res.statusText}`)
           return
         }
         const text = await res.text()
       } catch (err) {
-      console.error(err)
+        console.error(err)
+      }
     }
-  }
+    fetchHashes()
 
   }, [userPassword])
 
@@ -44,7 +51,7 @@ export default function App() {
           value={userPassword}
           visible={passwordVisibile}
           setValue={setUserPassword}
-          onToggle={()=>setPasswordVisible(!passwordVisibile)}
+          onToggle={() => setPasswordVisible(!passwordVisibile)}
         />
         {userPassword.length > 0 && <PasswordRecMes info={strength} />}
         <Text style={styles.textLength}>
