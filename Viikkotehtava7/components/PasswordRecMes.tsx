@@ -27,7 +27,6 @@ export default function PasswordRecMes({ info }: Props) {
 
 const styles = StyleSheet.create({
     box: {
-        flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
         marginHorizontal: 20,
