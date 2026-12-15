@@ -2,11 +2,12 @@ import { StatusBar } from 'expo-status-bar'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import Header from './components/Header';
 import PasswordInput from './components/PasswordInput'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import PasswordRecMes from './components/PasswordRecMes'
 import { getStrength } from './utils/passwordStrength'
-import { hashPassword } from './utils/hashPassword';
-import { fetchHashes } from './utils/fetchHashes';
+import { hashPassword } from './utils/hashPassword'
+import { checkPassword } from './utils/checkPassword'
+import { fetchHashes } from './utils/fetchHashes'
 
 export default function App() {
 
@@ -15,8 +16,17 @@ export default function App() {
 
   const strength = getStrength(userPassword)
 
-  const result = fetchHashes(userPassword)
+  async function whenPressed(): Promise<void> {
+    const hashedPassword = await hashPassword(userPassword)
+    const result = await fetchHashes(userPassword)
 
+    if (result !== null) {
+      const amountLeaked = checkPassword(result.infoFromServer, hashedPassword.endOfHashedPassword)
+
+      console.log(amountLeaked)
+    }
+
+  }
 
   return (
     <View style={styles.container}>
@@ -38,7 +48,7 @@ export default function App() {
         </Text>
         <Pressable
           style={styles.checkButton}
-          onPress={()=>}
+          onPress={whenPressed}
         >
           <Text style={styles.buttonText}>
             Check for leaks 🔍
