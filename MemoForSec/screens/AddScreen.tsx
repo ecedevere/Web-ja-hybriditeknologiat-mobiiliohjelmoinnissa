@@ -40,11 +40,10 @@ const AddScreen = () => {
         }
     }
 
-
     return (
         <View style={styles.container}>
-            <Text style={styles.text}>Add a new card:</Text>
-            <View style={styles.form}>
+            <Text style={styles.title}>Add a new card:</Text>
+            <View>
                 <TextInput
                     placeholder="Type a term..."
                     value={value.term}
@@ -55,8 +54,9 @@ const AddScreen = () => {
                     placeholder="Enter the meaning..."
                     value={value.meaning}
                     onChangeText={text => setValue({ ...value, meaning: text })}
-                    style={styles.field}
+                    style={styles.fieldMeaning}
                     maxLength={1000}
+                    multiline
                 />
             </View>
             <View style={styles.button}>
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#fff',
         padding: 16,
     },
-    text: {
+    title: {
         fontSize: 24,
         fontWeight: 'bold',
     },
@@ -93,8 +93,19 @@ const styles = StyleSheet.create({
         marginTop: 16,
         marginHorizontal: 8,
     },
-    form: {
-
+    fieldMeaning: {
+        backgroundColor: '#f2f2f2',
+        borderWidth: 1,
+        borderColor: '#ccc',
+        borderRadius: 8,
+        paddingHorizontal: 12,
+        paddingVertical: 10,
+        fontSize: 16,
+        color: '#000',
+        marginTop: 16,
+        marginHorizontal: 8,
+        minHeight: 100,
+        textAlignVertical: 'top',
     },
     button: {
         marginTop: 16,
