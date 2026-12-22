@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { View, Text, StyleSheet, TextInput, Button } from 'react-native'
 import { firestore, collection, addDoc, CARDS, serverTimestamp } from '../firebase/Config'
 import { StatusBar } from 'expo-status-bar'
+import { Alert } from 'react-native'
 
 
 
@@ -11,7 +12,14 @@ const AddScreen = () => {
     const [isSending, setIsSending] = useState<boolean>(false)
 
     const handleSend = async (): Promise<void> => {
-        if (!value.term.trim() && !value.meaning.trim()) return
+
+        if (!value.term.trim() || !value.meaning.trim()) {
+            Alert.alert(
+                'Error:',
+                'Both fields are required.'
+            )
+            return
+        }
 
         setIsSending(true)
 
@@ -23,8 +31,10 @@ const AddScreen = () => {
             })
             setValue({ term: '', meaning: '' })
         } catch (err) {
-            console.error('Failed to save message', err)
-            // CHANGE IT TO BE SEEN FOR USER
+            Alert.alert(
+                'Error:',
+                'Failed to add the card. Try again.'
+            )
         } finally {
             setIsSending(false)
         }
@@ -90,7 +100,7 @@ const styles = StyleSheet.create({
         marginTop: 16,
         marginHorizontal: 8,
         alignSelf: 'center',
-    }
+    },
 })
 
 export default AddScreen
