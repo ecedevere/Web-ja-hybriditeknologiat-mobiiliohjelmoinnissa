@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app"
-import { getFirestore, Firestore } from "firebase/firestore";
+import { getFirestore, Firestore, collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 
 const firebaseConfig = {
@@ -15,4 +15,6 @@ const app = initializeApp(firebaseConfig)
 
 const firestore: Firestore = getFirestore(app)
 
-export { firestore }
+const CARDS: string = 'cards'
+
+export { firestore, collection, addDoc, serverTimestamp, CARDS }
