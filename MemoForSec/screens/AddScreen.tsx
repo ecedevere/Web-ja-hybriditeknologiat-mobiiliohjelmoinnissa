@@ -1,19 +1,35 @@
 import { useState } from 'react'
 import { View, Text, StyleSheet, TextInput, Button } from 'react-native'
+import { firestore, collection, addDoc, CARDS, serverTimestamp } from '../firebase/Config'
+import { StatusBar } from 'expo-status-bar'
 
-type Card = {
-    term: string
-    meaning: string
-}
+
+
 
 const AddScreen = () => {
     const [value, setValue] = useState({ term: '', meaning: '' })
-    const [cardsList, setCardsList] = useState<Card[]>([])
+    const [isSending, setIsSending] = useState<boolean>(false)
 
-    const addCard = () => {
-        setCardsList(previousCards => [...previousCards, value])
-        setValue({ term: '', meaning: '' })
+    const handleSend = async (): Promise<void> => {
+        if (!value.term.trim() && !value.meaning.trim()) return
+
+        setIsSending(true)
+
+        try {
+            const colRef = collection(firestore, CARDS)
+            await addDoc(colRef, {
+                text: value,
+                createdAt: serverTimestamp(),
+            })
+            setValue({ term: '', meaning: '' })
+        } catch (err) {
+            console.error('Failed to save message', err)
+            // CHANGE IT TO BE SEEN FOR USER
+        } finally {
+            setIsSending(false)
+        }
     }
+
 
     return (
         <View style={styles.container}>
@@ -36,9 +52,11 @@ const AddScreen = () => {
             <View style={styles.button}>
                 <Button
                     title="Add card"
-                    onPress={addCard}
+                    onPress={handleSend}
+                    disabled={isSending}
                 />
             </View>
+            <StatusBar style="auto" />
         </View>
     )
 }
