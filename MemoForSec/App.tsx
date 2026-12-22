@@ -4,7 +4,7 @@ import { firestore } from './firebase/Config'
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import HomeScreen from './screens/HomeScreen'
-import StudyScreen from './screens/HomeScreen'
+import StudyScreen from './screens/StudyScreen'
 import AddScreen from './screens/AddScreen';
 import ManageCardsScreen from './screens/ManageCardScreen';
 
