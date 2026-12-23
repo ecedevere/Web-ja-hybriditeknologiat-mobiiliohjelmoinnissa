@@ -1,5 +1,5 @@
-import { View, Text, StyleSheet, ScrollView, FlatList, Pressable, TextInput } from 'react-native'
-import { firestore, collection, addDoc, serverTimestamp, CARDS, getDocs, query, orderBy, onSnapshot } from '../firebase/Config'
+import { View, Text, StyleSheet, FlatList, Pressable, TextInput } from 'react-native'
+import { firestore, collection, CARDS, query, orderBy, onSnapshot, doc, deleteDoc } from '../firebase/Config'
 import { useEffect, useState } from 'react'
 import { Alert } from 'react-native'
 
