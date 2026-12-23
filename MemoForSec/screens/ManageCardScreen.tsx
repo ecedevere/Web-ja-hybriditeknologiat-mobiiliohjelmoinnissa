@@ -1,25 +1,36 @@
-import { View, Text, StyleSheet, ScrollView } from 'react-native'
+import { View, Text, StyleSheet, ScrollView, FlatList, Pressable } from 'react-native'
 import { firestore, collection, addDoc, serverTimestamp, CARDS, getDocs, query, orderBy, onSnapshot } from '../firebase/Config'
 import { useEffect, useState } from 'react'
 import { Alert } from 'react-native'
 
+type Card = {
+    id: string
+    term: string
+    meaning: string
+}
+
 const ManageCardsScreen = () => {
-    const [cards, setCards] = useState<string[]>([])
+    const [cards, setCards] = useState<Card[]>([])
 
     useEffect(() => {
         const colRef = collection(firestore, CARDS)
         const q = query(colRef, orderBy('createdAt', 'desc'))
 
         const unsubscribe = onSnapshot(q, (snap) => {
-            const rows: string[] = snap.docs.map(d => {
+            const rows: Card[] = snap.docs.map(d => {
                 const data = d.data() as any
                 const text = data.text ?? ''
                 const term = text.term ?? ''
                 const meaning = text.meaning ?? ''
-                
-                return `${term} - ${meaning}`
+
+                return {
+                    id: d.id,
+                    term,
+                    meaning
+                }
             })
             setCards(rows)
+
         }, (err) => {
             console.error('onSnapshot error', err)
             Alert.alert(
@@ -32,42 +43,85 @@ const ManageCardsScreen = () => {
 
     return (
         <View style={styles.container}>
-            <ScrollView
-                style={styles.scrollView}
-                contentContainerStyle={{ paddingBottom: 16 }}
-            >
-                {cards.map((c, i) => (
-                    <View
-                        key={i}
-                        style={styles.OneRow}
-                    >
-                        <Text>{c}</Text>
+            <FlatList
+                data={cards}
+                keyExtractor={(item) => item.id}
+                renderItem={({ item }) => (
+                    <View style={styles.card}>
+                        <View style={styles.oneCard}>
+                            <Text style={styles.term}>
+                                {item.term}
+                            </Text>
+
+                            <Text style={styles.meaning} numberOfLines={3}>
+                                {item.meaning}
+                            </Text>
+                        </View>
+
+                        <View style={styles.buttons}>
+                            <Pressable
+                                style={styles.iconButton}
+                                onPress={() => { }}
+                            >
+                                <Text style={styles.icon}>✏️</Text>
+                            </Pressable>
+
+                            <Pressable
+                                style={styles.iconButton}
+                                onPress={() => { }}
+                            >
+                                <Text style={styles.icon}>❌</Text>
+                            </Pressable>
+                        </View>
                     </View>
-                ))}
-            </ScrollView>
-        </View>
-    )
+                )}
+                contentContainerStyle={styles.list}
+            />
+        </View>)
 }
 
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
         backgroundColor: '#fff',
-        paddingHorizontal: 10
+        paddingHorizontal: 10,
     },
-    text: {
-        fontSize: 24,
+    list: {
+        paddingVertical: 12,
+    },
+    card: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        borderWidth: 1,
+        borderColor: '#ddd',
+        borderRadius: 10,
+        padding: 12,
+        marginBottom: 10,
+    },
+    oneCard: {
+        flex: 1,
+        marginRight: 12,
+    },
+    term: {
+        fontSize: 18,
         fontWeight: 'bold',
+        textAlign: 'center',
+        marginBottom: 6,
     },
-    scrollView: {
-        width: '100%',
-        marginTop: 8
+    meaning: {
+        fontSize: 14,
+        color: '#444',
     },
-    OneRow: {
-        paddingVertical: 4
-    }
+    buttons: {
+        flexDirection: 'row',
+        gap: 8,
+    },
+    iconButton: {
+        padding: 6,
+    },
+    icon: {
+        fontSize: 20,
+    },
 })
 
 export default ManageCardsScreen
