@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, ScrollView, FlatList, Pressable } from 'react-native'
+import { View, Text, StyleSheet, ScrollView, FlatList, Pressable, TextInput } from 'react-native'
 import { firestore, collection, addDoc, serverTimestamp, CARDS, getDocs, query, orderBy, onSnapshot } from '../firebase/Config'
 import { useEffect, useState } from 'react'
 import { Alert } from 'react-native'
@@ -11,6 +11,12 @@ type Card = {
 
 const ManageCardsScreen = () => {
     const [cards, setCards] = useState<Card[]>([])
+    const [value, setValue] = useState<string>('')
+
+    const search: string = value.trim().toLowerCase()
+    const filteredCards = cards.filter(card =>
+        card.term.toLowerCase().includes(search) || card.meaning.toLowerCase().includes(search)
+    )
 
     useEffect(() => {
         const colRef = collection(firestore, CARDS)
@@ -43,8 +49,16 @@ const ManageCardsScreen = () => {
 
     return (
         <View style={styles.container}>
+            <TextInput
+                placeholder='🔎 Search cards...'
+                value = {value}
+                onChangeText={setValue}
+                style={styles.input}
+                returnKeyType='search'
+            />
+
             <FlatList
-                data={cards}
+                data={filteredCards}
                 keyExtractor={(item) => item.id}
                 renderItem={({ item }) => (
                     <View style={styles.card}>
@@ -121,6 +135,13 @@ const styles = StyleSheet.create({
     },
     icon: {
         fontSize: 20,
+    },
+    input: {
+        borderWidth: 1,
+        borderColor: '#ddd',
+        borderRadius: 10,
+        marginTop: 10,
+        fontSize: 16,
     },
 })
 
