@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, ScrollView } from 'react-native'
 import { firestore, collection, addDoc, serverTimestamp, CARDS, getDocs, query, orderBy, onSnapshot } from '../firebase/Config'
 import { useEffect, useState } from 'react'
+import { Alert } from 'react-native'
 
 const ManageCardsScreen = () => {
     const [cards, setCards] = useState<string[]>([])
@@ -15,18 +16,16 @@ const ManageCardsScreen = () => {
                 const text = data.text ?? ''
                 const term = text.term ?? ''
                 const meaning = text.meaning ?? ''
-                const created = data.createdAt?.toDate
-                    ? data.createdAt.toDate()
-                    : data.createdAt ?? null
-                const time = created
-                    ? new Date(created).toLocaleString()
-                    : 'unknown'
+                
                 return `${term} - ${meaning}`
             })
             setCards(rows)
         }, (err) => {
             console.error('onSnapshot error', err)
-            // CHANGE IT 
+            Alert.alert(
+                'Error',
+                'Failed to load cards. Please try again'
+            )
         })
         return () => { unsubscribe() }
     }, [])
