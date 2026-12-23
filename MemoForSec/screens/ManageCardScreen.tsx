@@ -47,6 +47,15 @@ const ManageCardsScreen = () => {
         return () => { unsubscribe() }
     }, [])
 
+    const deleteCard = async (id: string) => {
+        try {
+            await deleteDoc(doc(firestore, CARDS, id))
+        } catch (err) {
+            console.error('error deleting a card', err)
+            // CHANGE ERROR FOR USER
+        }
+    }
+
     return (
         <View style={styles.container}>
             <TextInput
@@ -83,7 +92,7 @@ const ManageCardsScreen = () => {
 
                             <Pressable
                                 style={styles.iconButton}
-                                onPress={() => { }}
+                                onPress={() => deleteCard(item.id)}
                             >
                                 <Text style={styles.icon}>❌</Text>
                             </Pressable>
