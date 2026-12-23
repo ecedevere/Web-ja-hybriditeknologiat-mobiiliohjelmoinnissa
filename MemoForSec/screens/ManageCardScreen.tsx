@@ -1,5 +1,5 @@
-import { View, Text, StyleSheet, FlatList, Pressable, TextInput } from 'react-native'
-import { firestore, collection, CARDS, query, orderBy, onSnapshot, doc, deleteDoc } from '../firebase/Config'
+import { View, Text, StyleSheet, FlatList, Pressable, TextInput, Modal, Button } from 'react-native'
+import { firestore, collection, CARDS, query, orderBy, onSnapshot, doc, deleteDoc, updateDoc } from '../firebase/Config'
 import { useEffect, useState } from 'react'
 import { Alert } from 'react-native'
 
@@ -12,6 +12,7 @@ type Card = {
 const ManageCardsScreen = () => {
     const [cards, setCards] = useState<Card[]>([])
     const [value, setValue] = useState<string>('')
+    const [modalVisible, setModalVisible] = useState<boolean>(false)
 
     const search: string = value.trim().toLowerCase()
     const filteredCards = cards.filter(card =>
@@ -52,7 +53,10 @@ const ManageCardsScreen = () => {
             await deleteDoc(doc(firestore, CARDS, id))
         } catch (err) {
             console.error('error deleting a card', err)
-            // CHANGE ERROR FOR USER
+            Alert.alert(
+                'Error',
+                'Failed to delete the card.'
+            )
         }
     }
 
@@ -104,7 +108,7 @@ const ManageCardsScreen = () => {
                         <View style={styles.buttons}>
                             <Pressable
                                 style={styles.iconButton}
-                                onPress={() => { }}
+                                onPress={() => { setModalVisible(true) }}
                             >
                                 <Text style={styles.icon}>✏️</Text>
                             </Pressable>
@@ -115,6 +119,18 @@ const ManageCardsScreen = () => {
                             >
                                 <Text style={styles.icon}>❌</Text>
                             </Pressable>
+                            <Modal
+                                visible={modalVisible}
+                                animationType="slide"
+                                transparent={false}
+                                onRequestClose={() => setModalVisible(false)}
+                            >
+                                <View style={styles.modal}>
+                                    <Text>
+                                        Editing card
+                                    </Text>
+                                </View>
+                            </Modal>
                         </View>
                     </View>
                 )}
@@ -176,6 +192,25 @@ const styles = StyleSheet.create({
     empty: {
         textAlign: 'center',
         marginTop: 20,
+    },
+    modal: {
+        width: '100%',
+        height: 200,
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        backgroundColor: '#72727209',
+        padding: 40,
+        shadowColor: '#00000063',
+        // adnroid:
+        elevation: 4,
+        // IOS:
+        // shadowOpacity: 0.3,
+        // shadowRadius: 6,
+        // shadowOffset: {
+        //  width: 0,
+        //  alas enemmän
+        //  height: 6,
+        // },
     }
 })
 
