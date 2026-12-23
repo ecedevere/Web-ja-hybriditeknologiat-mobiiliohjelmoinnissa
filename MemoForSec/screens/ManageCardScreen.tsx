@@ -143,6 +143,7 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         marginTop: 10,
         fontSize: 16,
+        padding: 10,
     },
     empty: {
         textAlign: 'center',
