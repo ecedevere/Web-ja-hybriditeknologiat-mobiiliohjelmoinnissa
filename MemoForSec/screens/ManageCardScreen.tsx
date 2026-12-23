@@ -51,7 +51,7 @@ const ManageCardsScreen = () => {
         <View style={styles.container}>
             <TextInput
                 placeholder='🔎 Search cards...'
-                value = {value}
+                value={value}
                 onChangeText={setValue}
                 style={styles.input}
                 returnKeyType='search'
@@ -59,6 +59,7 @@ const ManageCardsScreen = () => {
 
             <FlatList
                 data={filteredCards}
+                ListEmptyComponent={<Text style={styles.empty}>No cards found</Text>}
                 keyExtractor={(item) => item.id}
                 renderItem={({ item }) => (
                     <View style={styles.card}>
@@ -143,6 +144,10 @@ const styles = StyleSheet.create({
         marginTop: 10,
         fontSize: 16,
     },
+    empty: {
+        textAlign: 'center',
+        marginTop: 20,
+    }
 })
 
 export default ManageCardsScreen
