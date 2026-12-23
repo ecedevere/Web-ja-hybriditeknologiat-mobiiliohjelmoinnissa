@@ -56,6 +56,25 @@ const ManageCardsScreen = () => {
         }
     }
 
+    const askConfirmation = (id: string) => {
+        Alert.alert(
+            'Delete card',
+            'Are you sure you want to delete this card?',
+            [
+                {
+                    text: 'Cancel',
+                    style: 'cancel'
+                },
+                {
+                    text: 'Delete',
+                    onPress: () => deleteCard(id),
+                    style: 'destructive',
+                }
+            ],
+            { cancelable: true }
+        )
+    }
+
     return (
         <View style={styles.container}>
             <TextInput
@@ -92,7 +111,7 @@ const ManageCardsScreen = () => {
 
                             <Pressable
                                 style={styles.iconButton}
-                                onPress={() => deleteCard(item.id)}
+                                onPress={() => askConfirmation(item.id)}
                             >
                                 <Text style={styles.icon}>❌</Text>
                             </Pressable>
