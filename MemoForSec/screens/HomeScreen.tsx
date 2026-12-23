@@ -6,7 +6,7 @@ type Props = NativeStackScreenProps<any>
 const HomeScreen = ({ navigation }: Props) => {
     return (
         <View style={styles.container}>
-            <Text style={styles.text}>Welcome to Home Screen!</Text>
+            <Text style={styles.text}>Welcome to MemoSec App!</Text>
 
             <View style={styles.content}>
                 <Text style={styles.subtitle}>What would you like to do today?</Text>
