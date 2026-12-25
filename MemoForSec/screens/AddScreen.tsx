@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TextInput, Button } from 'react-native'
 import { StatusBar } from 'expo-status-bar'
 import { Alert } from 'react-native'
 import { addCard } from '../services/addCard'
+import { colors } from '../theme/colors'
 
 const AddScreen = () => {
     const [value, setValue] = useState({ term: '', meaning: '' })
@@ -36,12 +37,14 @@ const AddScreen = () => {
             <View>
                 <TextInput
                     placeholder="Type a term..."
+                    placeholderTextColor={colors.placeholder}
                     value={value.term}
                     onChangeText={text => setValue({ ...value, term: text })}
                     style={styles.field}
                 />
                 <TextInput
                     placeholder="Enter the meaning..."
+                    placeholderTextColor={colors.placeholder}
                     value={value.meaning}
                     onChangeText={text => setValue({ ...value, meaning: text })}
                     style={styles.fieldMeaning}
@@ -54,6 +57,7 @@ const AddScreen = () => {
                     title="Add card"
                     onPress={handleSend}
                     disabled={isSending}
+                    color={colors.subtext}
                 />
             </View>
             <StatusBar style="auto" />
@@ -64,34 +68,35 @@ const AddScreen = () => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#fff',
+        backgroundColor: colors.background,
         padding: 16,
     },
     title: {
         fontSize: 24,
         fontWeight: 'bold',
+        color: colors.text,
     },
     field: {
-        backgroundColor: '#f2f2f2',
+        backgroundColor: colors.card,
         borderWidth: 1,
-        borderColor: '#ccc',
+        borderColor: colors.border,
         borderRadius: 8,
         paddingHorizontal: 12,
         paddingVertical: 10,
         fontSize: 16,
-        color: '#000',
+        color: colors.text,
         marginTop: 16,
         marginHorizontal: 8,
     },
     fieldMeaning: {
-        backgroundColor: '#f2f2f2',
+        backgroundColor: colors.card,
         borderWidth: 1,
-        borderColor: '#ccc',
+        borderColor: colors.border,
         borderRadius: 8,
         paddingHorizontal: 12,
         paddingVertical: 10,
         fontSize: 16,
-        color: '#000',
+        color: colors.text,
         marginTop: 16,
         marginHorizontal: 8,
         minHeight: 100,

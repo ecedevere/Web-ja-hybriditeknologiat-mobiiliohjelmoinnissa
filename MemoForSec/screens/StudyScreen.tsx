@@ -2,6 +2,7 @@ import { View, Text, StyleSheet, Button, ScrollView } from 'react-native'
 import { useState } from 'react'
 import { useCards } from '../hooks/useCards'
 import { Card } from '../types/Card'
+import { colors } from '../theme/colors'
 
 const StudyScreen = () => {
     const cards: Card[] = useCards()
@@ -40,18 +41,20 @@ const StudyScreen = () => {
                             : 'Show meaning'
                         }
                         onPress={() => setShowMeaning(!showMeaning)}
+                        color={colors.subtext}
                     />
 
                     <Button
                         title="Next card"
                         onPress={nextCard}
+                        color={colors.subtext}
                     />
                 </View>
             </View>
 
             : (
                 <View style={styles.container}>
-                    <Text>No cards yet</Text>
+                    <Text style={{ color: colors.text }}>No cards yet</Text>
                 </View>
             ))
 }
@@ -61,7 +64,7 @@ const styles = StyleSheet.create({
         flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: '#fff',
+        backgroundColor: colors.background,
     },
     button: {
         marginTop: 16,
@@ -71,9 +74,9 @@ const styles = StyleSheet.create({
         gap: 20,
     },
     field: {
-        backgroundColor: '#f2f2f2',
+        backgroundColor: colors.card,
         borderWidth: 1,
-        borderColor: '#ccc',
+        borderColor: colors.border,
         borderRadius: 8,
         paddingHorizontal: 12,
         paddingVertical: 10,
@@ -84,7 +87,7 @@ const styles = StyleSheet.create({
     },
     fieldText: {
         fontSize: 16,
-        color: '#000',
+        color: colors.text,
         textAlign: 'center',
     },
 })

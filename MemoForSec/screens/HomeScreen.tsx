@@ -1,5 +1,6 @@
 import { View, Text, StyleSheet, Button } from 'react-native'
 import { NativeStackScreenProps } from '@react-navigation/native-stack'
+import { colors } from '../theme/colors'
 
 type Props = NativeStackScreenProps<any>
 
@@ -13,14 +14,17 @@ const HomeScreen = ({ navigation }: Props) => {
                 <Button
                     title="Study"
                     onPress={() => navigation.navigate('Study')}
+                    color={colors.subtext}
                 />
                 <Button
                     title="Add new cards"
                     onPress={() => navigation.navigate('Add')}
+                    color={colors.subtext}
                 />
                 <Button
                     title="Manage cards"
                     onPress={() => navigation.navigate('Manage')}
+                    color={colors.subtext}
                 />
             </View>
         </View>
@@ -32,7 +36,7 @@ const styles = StyleSheet.create({
         flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: '#fff',
+        backgroundColor: colors.background,
     },
     content: {
         margin: 40,
@@ -43,9 +47,11 @@ const styles = StyleSheet.create({
     text: {
         fontSize: 30,
         fontWeight: 'bold',
+        color: colors.text,
     },
     subtitle: {
         fontSize: 22,
+        color: colors.text,
     }
 })
 

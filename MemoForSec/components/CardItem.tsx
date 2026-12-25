@@ -1,5 +1,6 @@
 import { View, Text, StyleSheet, Pressable } from 'react-native'
 import { Card } from '../types/Card'
+import { colors } from '../theme/colors'
 
 type CardType = {
     card: Card
@@ -47,7 +48,8 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         borderWidth: 1,
-        borderColor: '#ddd',
+        borderColor: colors.border,
+        backgroundColor: colors.card,
         borderRadius: 10,
         padding: 12,
         marginBottom: 10,
@@ -61,10 +63,11 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         textAlign: 'center',
         marginBottom: 6,
+        color: colors.text,
     },
     meaning: {
         fontSize: 14,
-        color: '#444',
+        color: colors.subtext,
     },
     buttons: {
         flexDirection: 'row',

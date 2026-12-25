@@ -6,6 +6,7 @@ import CardItem from '../components/CardItem'
 import { askConfirmation } from '../services/deleteCard'
 import { editingCard } from '../services/editCard'
 import CardModal from '../components/CardModal'
+import { colors } from '../theme/colors'
 
 const ManageCardsScreen = () => {
     const cards = useCards()
@@ -35,6 +36,7 @@ const ManageCardsScreen = () => {
                 onChangeText={setValue}
                 style={styles.input}
                 returnKeyType='search'
+                placeholderTextColor={colors.placeholder}
             />
 
             <FlatList
@@ -65,7 +67,7 @@ const ManageCardsScreen = () => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#fff',
+        backgroundColor: colors.background,
         paddingHorizontal: 10,
     },
     list: {
@@ -73,7 +75,9 @@ const styles = StyleSheet.create({
     },
     input: {
         borderWidth: 1,
-        borderColor: '#ddd',
+        borderColor: colors.border,
+        backgroundColor: colors.card,
+        color: colors.text,
         borderRadius: 10,
         marginTop: 10,
         fontSize: 16,
@@ -82,6 +86,7 @@ const styles = StyleSheet.create({
     empty: {
         textAlign: 'center',
         marginTop: 20,
+        color: colors.text,
     },
 })
 
