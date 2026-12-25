@@ -5,6 +5,7 @@ import { Alert } from 'react-native'
 import { Card } from '../types/Card'
 import { useCards } from '../hooks/useCards'
 import CardItem from '../components/CardItem'
+import { askConfirmation } from '../services/deleteCard'
 
 const ManageCardsScreen = () => {
     const cards = useCards()
@@ -15,37 +16,6 @@ const ManageCardsScreen = () => {
     const filteredCards = cards.filter(card =>
         card.term.toLowerCase().includes(search) || card.meaning.toLowerCase().includes(search)
     )
-
-    const deleteCard = async (id: string) => {
-        try {
-            await deleteDoc(doc(firestore, CARDS, id))
-        } catch (err) {
-            console.error('error deleting a card', err)
-            Alert.alert(
-                'Error',
-                'Failed to delete the card.'
-            )
-        }
-    }
-
-    const askConfirmation = (id: string) => {
-        Alert.alert(
-            'Delete card',
-            'Are you sure you want to delete this card?',
-            [
-                {
-                    text: 'Cancel',
-                    style: 'cancel'
-                },
-                {
-                    text: 'Delete',
-                    onPress: () => deleteCard(id),
-                    style: 'destructive',
-                }
-            ],
-            { cancelable: true }
-        )
-    }
 
     const editingCard = async () => {
         if (!editCard) return
