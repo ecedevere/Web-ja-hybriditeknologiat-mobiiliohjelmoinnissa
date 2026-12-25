@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Button } from 'react-native'
+import { View, Text, StyleSheet, Button, ScrollView } from 'react-native'
 import { useState } from 'react'
 import { useCards } from '../hooks/useCards'
 import { Card } from '../types/Card'
@@ -23,12 +23,16 @@ const StudyScreen = () => {
     return (
         cards.length > 0 ?
             <View style={styles.container}>
-                <Text style={styles.field}>
-                    {showMeaning
-                        ? card.meaning
-                        : card.term
-                    }
-                </Text>
+                <View style={styles.field}>
+                    <ScrollView>
+                        <Text style={styles.fieldText}>
+                            {showMeaning
+                                ? card.meaning
+                                : card.term
+                            }
+                        </Text>
+                    </ScrollView>
+                </View>
                 <View style={styles.button}>
                     <Button
                         title={showMeaning
@@ -73,10 +77,14 @@ const styles = StyleSheet.create({
         borderRadius: 8,
         paddingHorizontal: 12,
         paddingVertical: 10,
-        fontSize: 16,
-        color: '#000',
         marginTop: 16,
         marginHorizontal: 8,
+        width: '90%',
+        maxHeight: '60%',
+    },
+    fieldText: {
+        fontSize: 16,
+        color: '#000',
         textAlign: 'center',
     },
 })
