@@ -3,9 +3,10 @@ import { firestore, collection, CARDS, query, orderBy, onSnapshot, doc, deleteDo
 import { useEffect, useState } from 'react'
 import { Alert } from 'react-native'
 import { Card } from '../types/Card'
+import { useCards } from '../hooks/useCards'
 
 const ManageCardsScreen = () => {
-    const [cards, setCards] = useState<Card[]>([])
+    const cards = useCards()
     const [value, setValue] = useState<string>('')
     const [editCard, setEditCard] = useState<Card | null>(null)
 
@@ -13,35 +14,6 @@ const ManageCardsScreen = () => {
     const filteredCards = cards.filter(card =>
         card.term.toLowerCase().includes(search) || card.meaning.toLowerCase().includes(search)
     )
-
-    useEffect(() => {
-        const colRef = collection(firestore, CARDS)
-        const q = query(colRef, orderBy('createdAt', 'desc'))
-
-        const unsubscribe = onSnapshot(q, (snap) => {
-            const rows: Card[] = snap.docs.map(d => {
-                const data = d.data() as any
-                const text = data.text ?? ''
-                const term = text.term ?? ''
-                const meaning = text.meaning ?? ''
-
-                return {
-                    id: d.id,
-                    term,
-                    meaning
-                }
-            })
-            setCards(rows)
-
-        }, (err) => {
-            console.error('onSnapshot error', err)
-            Alert.alert(
-                'Error',
-                'Failed to load cards. Please try again'
-            )
-        })
-        return () => { unsubscribe() }
-    }, [])
 
     const deleteCard = async (id: string) => {
         try {
