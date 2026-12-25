@@ -1,11 +1,10 @@
-import { View, Text, StyleSheet, FlatList, Pressable, TextInput, Modal, Button } from 'react-native'
-import { firestore, collection, CARDS, query, orderBy, onSnapshot, doc, deleteDoc, updateDoc } from '../firebase/Config'
-import { useEffect, useState } from 'react'
-import { Alert } from 'react-native'
+import { View, Text, StyleSheet, FlatList, TextInput, Modal, Button } from 'react-native'
+import { useState } from 'react'
 import { Card } from '../types/Card'
 import { useCards } from '../hooks/useCards'
 import CardItem from '../components/CardItem'
 import { askConfirmation } from '../services/deleteCard'
+import { editingCard } from '../services/editCard'
 
 const ManageCardsScreen = () => {
     const cards = useCards()
@@ -17,22 +16,13 @@ const ManageCardsScreen = () => {
         card.term.toLowerCase().includes(search) || card.meaning.toLowerCase().includes(search)
     )
 
-    const editingCard = async () => {
+    const editingCardAnswer = async () => {
         if (!editCard) return
 
-        try {
-            await updateDoc(doc(firestore, CARDS, editCard.id), {
-                text: {
-                    term: editCard.term,
-                    meaning: editCard.meaning,
-                }
-            })
+        const ok = await editingCard(editCard)
+
+        if (ok) {
             setEditCard(null)
-        } catch (err) {
-            Alert.alert(
-                'Error',
-                'Failed to edit the card'
-            )
         }
     }
 
@@ -90,7 +80,7 @@ const ManageCardsScreen = () => {
                             />
                             <Button
                                 title="Save"
-                                onPress={editingCard}
+                                onPress={editingCardAnswer}
                             />
 
                         </View>
