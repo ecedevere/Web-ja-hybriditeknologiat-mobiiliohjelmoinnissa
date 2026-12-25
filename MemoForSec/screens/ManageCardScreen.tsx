@@ -2,12 +2,7 @@ import { View, Text, StyleSheet, FlatList, Pressable, TextInput, Modal, Button }
 import { firestore, collection, CARDS, query, orderBy, onSnapshot, doc, deleteDoc, updateDoc } from '../firebase/Config'
 import { useEffect, useState } from 'react'
 import { Alert } from 'react-native'
-
-type Card = {
-    id: string
-    term: string
-    meaning: string
-}
+import { Card } from '../types/Card'
 
 const ManageCardsScreen = () => {
     const [cards, setCards] = useState<Card[]>([])
