@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Alert } from 'react-native'
 import { Card } from '../types/Card'
 import { useCards } from '../hooks/useCards'
+import CardItem from '../components/CardItem'
 
 const ManageCardsScreen = () => {
     const cards = useCards()
@@ -80,36 +81,11 @@ const ManageCardsScreen = () => {
                 ListEmptyComponent={<Text style={styles.empty}>No cards found</Text>}
                 keyExtractor={(item) => item.id}
                 renderItem={({ item }) => (
-                    <View style={styles.card}>
-                        <View style={styles.oneCard}>
-                            <Text style={styles.term}>
-                                {item.term}
-                            </Text>
-
-                            <Text
-                                style={styles.meaning}
-                                numberOfLines={3}
-                            >
-                                {item.meaning}
-                            </Text>
-                        </View>
-
-                        <View style={styles.buttons}>
-                            <Pressable
-                                style={styles.iconButton}
-                                onPress={() => setEditCard(item)}
-                            >
-                                <Text style={styles.icon}>✏️</Text>
-                            </Pressable>
-
-                            <Pressable
-                                style={styles.iconButton}
-                                onPress={() => askConfirmation(item.id)}
-                            >
-                                <Text style={styles.icon}>❌</Text>
-                            </Pressable>
-                        </View>
-                    </View>
+                    <CardItem
+                        card={item}
+                        onEdit={() => setEditCard(item)}
+                        onDelete={() => askConfirmation(item.id)}
+                    />
                 )}
                 contentContainerStyle={styles.list}
             />
@@ -164,39 +140,6 @@ const styles = StyleSheet.create({
     list: {
         paddingVertical: 12,
     },
-    card: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        borderWidth: 1,
-        borderColor: '#ddd',
-        borderRadius: 10,
-        padding: 12,
-        marginBottom: 10,
-    },
-    oneCard: {
-        flex: 1,
-        marginRight: 12,
-    },
-    term: {
-        fontSize: 18,
-        fontWeight: 'bold',
-        textAlign: 'center',
-        marginBottom: 6,
-    },
-    meaning: {
-        fontSize: 14,
-        color: '#444',
-    },
-    buttons: {
-        flexDirection: 'row',
-        gap: 8,
-    },
-    iconButton: {
-        padding: 6,
-    },
-    icon: {
-        fontSize: 20,
-    },
     input: {
         borderWidth: 1,
         borderColor: '#ddd',
@@ -208,25 +151,6 @@ const styles = StyleSheet.create({
     empty: {
         textAlign: 'center',
         marginTop: 20,
-    },
-    modal: {
-        width: '100%',
-        height: 200,
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        backgroundColor: '#72727209',
-        padding: 40,
-        shadowColor: '#00000063',
-        // adnroid:
-        elevation: 4,
-        // IOS:
-        // shadowOpacity: 0.3,
-        // shadowRadius: 6,
-        // shadowOffset: {
-        //  width: 0,
-        //  alas enemmän
-        //  height: 6,
-        // },
     },
     modalTitle: {
         fontSize: 30,
@@ -253,7 +177,6 @@ const styles = StyleSheet.create({
         gap: 10,
         flexDirection: 'row',
         justifyContent: 'center',
-
     }
 })
 
