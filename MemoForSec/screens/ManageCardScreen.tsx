@@ -1,10 +1,11 @@
-import { View, Text, StyleSheet, FlatList, TextInput, Modal, Button } from 'react-native'
+import { View, Text, StyleSheet, FlatList, TextInput } from 'react-native'
 import { useState } from 'react'
 import { Card } from '../types/Card'
 import { useCards } from '../hooks/useCards'
 import CardItem from '../components/CardItem'
 import { askConfirmation } from '../services/deleteCard'
 import { editingCard } from '../services/editCard'
+import CardModal from '../components/CardModal'
 
 const ManageCardsScreen = () => {
     const cards = useCards()
@@ -51,45 +52,15 @@ const ManageCardsScreen = () => {
             />
             {editCard && (
 
-                <Modal
-                    animationType="slide"
-                    onRequestClose={() => setEditCard(null)}
-                >
-                    <View style={styles.modalWindow}>
-                        <Text style={styles.modalTitle}>
-                            Edit Card
-                        </Text>
-
-                        <TextInput
-                            value={editCard.term}
-                            onChangeText={text => setEditCard({ ...editCard, term: text })}
-                            style={styles.editInput}
-                        />
-                        <TextInput
-                            value={editCard.meaning}
-                            onChangeText={text => setEditCard({ ...editCard, meaning: text })}
-                            style={styles.editInput}
-                            maxLength={1000}
-                            multiline
-                        />
-                        <View style={styles.modalButtons}>
-
-                            <Button
-                                title="Cancel"
-                                onPress={() => setEditCard(null)}
-                            />
-                            <Button
-                                title="Save"
-                                onPress={editingCardAnswer}
-                            />
-
-                        </View>
-                    </View>
-                </Modal>
+                <CardModal
+                    card={editCard}
+                    onChange={setEditCard}
+                    onSave={editingCardAnswer}
+                    onCancel={() => setEditCard(null)}
+                />
             )}
         </View>)
 }
-
 
 const styles = StyleSheet.create({
     container: {
@@ -112,32 +83,6 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         marginTop: 20,
     },
-    modalTitle: {
-        fontSize: 30,
-        fontWeight: 'bold',
-        textAlign: 'center',
-
-    },
-    editInput: {
-        borderWidth: 1,
-        borderColor: '#ddd',
-        borderRadius: 10,
-        padding: 10,
-        marginBottom: 10,
-        fontSize: 16,
-    },
-    modalWindow: {
-        flex: 1,
-        justifyContent: 'center',
-        padding: 20,
-        backgroundColor: '#fff',
-        gap: 10,
-    },
-    modalButtons: {
-        gap: 10,
-        flexDirection: 'row',
-        justifyContent: 'center',
-    }
 })
 
 export default ManageCardsScreen
