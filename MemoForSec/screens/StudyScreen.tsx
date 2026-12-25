@@ -1,31 +1,55 @@
 import { View, Text, StyleSheet, Button } from 'react-native'
+import { useState } from 'react'
+import { useCards } from '../hooks/useCards'
+import { Card } from '../types/Card'
 
 const StudyScreen = () => {
-    return (
-        <View style={styles.container}>
-            <Text style={styles.field}>
-                Term
-            </Text>
-            <Text style={styles.field}>
-                Meaning
-            </Text>
-            <View style={styles.button}>
-                <Button
-                    title="Show meaning"
-                // onPress={}
-                />
-                <Button
-                    title="Show term"
-                // onPress={}
-                />
-                <Button
-                    title="Next card"
-                // onPress={}
-                />
-            </View>
-        </View>
+    const cards: Card[] = useCards()
+    const [index, setIndex] = useState<number>(0)
+    const [showMeaning, setShowMeaning] = useState<boolean>(false)
+    // prevent the app from crashing if a card has been deleted
+    const card = cards[index] ?? cards[0]
 
-    )
+    const nextCard = () => {
+        setShowMeaning(false)
+
+        if (index + 1 < cards.length) {
+            setIndex(index + 1)
+        } else {
+            setIndex(0)
+        }
+    }
+
+    return (
+        cards.length > 0 ?
+            <View style={styles.container}>
+                <Text style={styles.field}>
+                    {showMeaning
+                        ? card.meaning
+                        : card.term
+                    }
+                </Text>
+                <View style={styles.button}>
+                    <Button
+                        title={showMeaning
+                            ? 'Show term'
+                            : 'Show meaning'
+                        }
+                        onPress={() => setShowMeaning(!showMeaning)}
+                    />
+
+                    <Button
+                        title="Next card"
+                        onPress={nextCard}
+                    />
+                </View>
+            </View>
+
+            : (
+                <View style={styles.container}>
+                    <Text>No cards yet</Text>
+                </View>
+            ))
 }
 
 const styles = StyleSheet.create({
@@ -34,10 +58,6 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: '#fff',
-    },
-    text: {
-        fontSize: 24,
-        fontWeight: 'bold',
     },
     button: {
         marginTop: 16,
@@ -57,6 +77,7 @@ const styles = StyleSheet.create({
         color: '#000',
         marginTop: 16,
         marginHorizontal: 8,
+        textAlign: 'center',
     },
 })
 
