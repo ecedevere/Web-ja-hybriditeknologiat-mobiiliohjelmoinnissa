@@ -1,11 +1,8 @@
 import { useState } from 'react'
 import { View, Text, StyleSheet, TextInput, Button } from 'react-native'
-import { firestore, collection, addDoc, CARDS, serverTimestamp } from '../firebase/Config'
 import { StatusBar } from 'expo-status-bar'
 import { Alert } from 'react-native'
-
-
-
+import { addCard } from '../services/addCard'
 
 const AddScreen = () => {
     const [value, setValue] = useState({ term: '', meaning: '' })
@@ -23,21 +20,14 @@ const AddScreen = () => {
 
         setIsSending(true)
 
-        try {
-            const colRef = collection(firestore, CARDS)
-            await addDoc(colRef, {
-                text: value,
-                createdAt: serverTimestamp(),
-            })
+        const ok = await addCard(value)
+
+        if (ok) {
             setValue({ term: '', meaning: '' })
-        } catch (err) {
-            Alert.alert(
-                'Error:',
-                'Failed to add the card. Try again.'
-            )
-        } finally {
-            setIsSending(false)
         }
+
+        setIsSending(false)
+
     }
 
     return (
