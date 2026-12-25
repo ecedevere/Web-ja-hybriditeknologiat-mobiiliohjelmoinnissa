@@ -91,8 +91,10 @@ const ManageCardsScreen = () => {
             })
             setEditCard(null)
         } catch (err) {
-            console.log("Error editing a card")
-            // CHANGE
+            Alert.alert(
+                'Error',
+                'Failed to edit the card'
+            )
         }
     }
 
