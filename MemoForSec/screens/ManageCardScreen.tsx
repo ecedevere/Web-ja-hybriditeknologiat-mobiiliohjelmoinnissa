@@ -12,7 +12,7 @@ type Card = {
 const ManageCardsScreen = () => {
     const [cards, setCards] = useState<Card[]>([])
     const [value, setValue] = useState<string>('')
-    const [modalVisible, setModalVisible] = useState<boolean>(false)
+    const [editCard, setEditCard] = useState<Card | null>(null)
 
     const search: string = value.trim().toLowerCase()
     const filteredCards = cards.filter(card =>
@@ -79,6 +79,23 @@ const ManageCardsScreen = () => {
         )
     }
 
+    const editingCard = async () => {
+        if (!editCard) return
+
+        try {
+            await updateDoc(doc(firestore, CARDS, editCard.id), {
+                text: {
+                    term: editCard.term,
+                    meaning: editCard.meaning,
+                }
+            })
+            setEditCard(null)
+        } catch (err) {
+            console.log("Error editing a card")
+            // CHANGE
+        }
+    }
+
     return (
         <View style={styles.container}>
             <TextInput
@@ -100,7 +117,10 @@ const ManageCardsScreen = () => {
                                 {item.term}
                             </Text>
 
-                            <Text style={styles.meaning} numberOfLines={3}>
+                            <Text
+                                style={styles.meaning}
+                                numberOfLines={3}
+                            >
                                 {item.meaning}
                             </Text>
                         </View>
@@ -108,7 +128,7 @@ const ManageCardsScreen = () => {
                         <View style={styles.buttons}>
                             <Pressable
                                 style={styles.iconButton}
-                                onPress={() => { setModalVisible(true) }}
+                                onPress={() => setEditCard(item)}
                             >
                                 <Text style={styles.icon}>✏️</Text>
                             </Pressable>
@@ -119,25 +139,52 @@ const ManageCardsScreen = () => {
                             >
                                 <Text style={styles.icon}>❌</Text>
                             </Pressable>
-                            <Modal
-                                visible={modalVisible}
-                                animationType="slide"
-                                transparent={false}
-                                onRequestClose={() => setModalVisible(false)}
-                            >
-                                <View style={styles.modal}>
-                                    <Text>
-                                        Editing card
-                                    </Text>
-                                </View>
-                            </Modal>
                         </View>
                     </View>
                 )}
                 contentContainerStyle={styles.list}
             />
+            {editCard && (
+
+                <Modal
+                    animationType="slide"
+                    onRequestClose={() => setEditCard(null)}
+                >
+                    <View style={styles.modalWindow}>
+                        <Text style={styles.modalTitle}>
+                            Edit Card
+                        </Text>
+
+                        <TextInput
+                            value={editCard.term}
+                            onChangeText={text => setEditCard({ ...editCard, term: text })}
+                            style={styles.editInput}
+                        />
+                        <TextInput
+                            value={editCard.meaning}
+                            onChangeText={text => setEditCard({ ...editCard, meaning: text })}
+                            style={styles.editInput}
+                            maxLength={1000}
+                            multiline
+                        />
+                        <View style={styles.modalButtons}>
+
+                            <Button
+                                title="Cancel"
+                                onPress={() => setEditCard(null)}
+                            />
+                            <Button
+                                title="Save"
+                                onPress={editingCard}
+                            />
+
+                        </View>
+                    </View>
+                </Modal>
+            )}
         </View>)
 }
+
 
 const styles = StyleSheet.create({
     container: {
@@ -211,6 +258,33 @@ const styles = StyleSheet.create({
         //  alas enemmän
         //  height: 6,
         // },
+    },
+    modalTitle: {
+        fontSize: 30,
+        fontWeight: 'bold',
+        textAlign: 'center',
+
+    },
+    editInput: {
+        borderWidth: 1,
+        borderColor: '#ddd',
+        borderRadius: 10,
+        padding: 10,
+        marginBottom: 10,
+        fontSize: 16,
+    },
+    modalWindow: {
+        flex: 1,
+        justifyContent: 'center',
+        padding: 20,
+        backgroundColor: '#fff',
+        gap: 10,
+    },
+    modalButtons: {
+        gap: 10,
+        flexDirection: 'row',
+        justifyContent: 'center',
+
     }
 })
 
