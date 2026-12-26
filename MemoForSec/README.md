@@ -2,10 +2,10 @@
 
 A mobile flashcard app for learning cybersecurity terms. Create cards with a term and its meaning, study them one by one, and manage your deck. Built with React Native, Expo, TypeScript and Firebase Firestore.
 
-<img src="./screenshots/home.png" width="45%">
-<img src="./screenshots/study.png" width="45%">
-<img src="./screenshots/add.png" width="45%">
-<img src="./screenshots/manage.png" width="45%">
+<img src="./screenshots/Home.png" width="45%">
+<img src="./screenshots/Study.png" width="45%">
+<img src="./screenshots/Add.png" width="45%">
+<img src="./screenshots/Manage.png" width="45%">
 
 ## Features
 
