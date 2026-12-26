@@ -62,7 +62,7 @@ Collection `cards`, one document per card:
 ### 1. Install dependencies
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/ecedevere/Web-ja-hybriditeknologiat-mobiiliohjelmoinnissa.git
 cd MemoForSec
 npm install
 ```
